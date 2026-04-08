@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxury Jewellery</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #000;
+    color: #fff;
+}
+
+/* NAVBAR */
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 50px;
+    position: fixed;
+    width: 100%;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(10px);
+}
+
+nav h1 {
+    font-family: 'Playfair Display', serif;
+    color: gold;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+nav ul li {
+    cursor: pointer;
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    background: url('https://images.unsplash.com/photo-1617038220319-276d3cfab638') no-repeat center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero h2 {
+    font-size: 50px;
+    font-family: 'Playfair Display', serif;
+}
+
+.hero button {
+    margin-top: 20px;
+    padding: 12px 30px;
+    background: gold;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* COLLECTION */
+.section {
+    padding: 80px 50px;
+}
+
+.section h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-family: 'Playfair Display', serif;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background: #111;
+    padding: 20px;
+    border-radius: 10px;
+    transition: 0.4s;
+    overflow: hidden;
+}
+
+.card img {
+    width: 100%;
+    transition: 0.4s;
+}
+
+.card:hover img {
+    transform: scale(1.1);
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 20px gold;
+}
+
+/* OFFER */
+.offer {
+    background: linear-gradient(45deg, gold, black);
+    padding: 60px;
+    text-align: center;
+    color: #000;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #111;
+}
+
+/* ANIMATION */
+.fade-in {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 1s;
+}
+
+.fade-in.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <h1>Jewels</h1>
+    <ul>
+        <li>Home</li>
+        <li>Collections</li>
+        <li>About</li>
+        <li>Contact</li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div>
+        <h2>Elegance Crafted for You</h2>
+        <button>Shop Now</button>
+    </div>
+</section>
+
+<!-- COLLECTION -->
+<section class="section">
+    <h2>Our Collections</h2>
+    <div class="products">
+        <div class="card fade-in">
+            <img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed">
+            <h3>Gold Necklace</h3>
+            <p>₹25,000</p>
+        </div>
+
+        <div class="card fade-in">
+            <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d">
+            <h3>Diamond Ring</h3>
+            <p>₹45,000</p>
+        </div>
+
+        <div class="card fade-in">
+            <img src="https://images.unsplash.com/photo-1589987607627-616c7a4a8c53">
+            <h3>Bracelet</h3>
+            <p>₹15,000</p>
+        </div>
+
+        <div class="card fade-in">
+            <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638">
+            <h3>Earrings</h3>
+            <p>₹10,000</p>
+        </div>
+    </div>
+</section>
+
+<!-- OFFER -->
+<section class="offer">
+    <h2>Festive Offer 🎉</h2>
+    <p>Flat 20% Off on Bridal Collection</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Luxury Jewels | Designed Innovatively</p>
+</footer>
+
+<script>
+// SCROLL ANIMATION
+const elements = document.querySelectorAll('.fade-in');
+
+window.addEventListener('scroll', () => {
+    elements.forEach(el => {
+        const position = el.getBoundingClientRect().top;
+        const screenHeight = window.innerHeight;
+
+        if(position < screenHeight - 100){
+            el.classList.add('show');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
